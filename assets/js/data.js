@@ -47,9 +47,9 @@ window.COUCHI_DATA = {
         { src: './assets/screenshots/generals-04.jpg', device: 'phone', caption: { cs: 'Hlavní menu a výběr tažení', en: 'Main Menu & Campaign Select' } },
       ],
       primaryCta: {
-        cs: 'Zapojit se do testu',
-        en: 'Join Play Store Test',
-        href: 'https://play.google.com/apps/testing/com.sector77.generals',
+        cs: 'Otevřít na Google Play',
+        en: 'Open on Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.sector77.generals',
         external: true,
       },
       secondaryCta: {
@@ -101,9 +101,9 @@ window.COUCHI_DATA = {
         { src: './assets/screenshots/orbital-03.jpg', device: 'phone', caption: { cs: 'Mobil: Hangár mateřské lodi — 3 sloty modulů', en: 'Mobile: Mothership Hangar — 3 Weapon Slots' } },
       ],
       primaryCta: {
-        cs: 'Otevřít testování na Google Play',
-        en: 'Open Google Play Testing',
-        href: 'https://play.google.com/apps/testing/com.sector77.orbital',
+        cs: 'Otevřít na Google Play',
+        en: 'Open on Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.sector77.orbital',
         external: true,
       },
       secondaryCta: {
