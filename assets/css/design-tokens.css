@@ -1,0 +1,69 @@
+/**
+ * CouChi Games — Design Tokens (60-30-10 Editorial Dark System)
+ * Definováno podle .agents/rules/design-system.md před implementací layoutu.
+ */
+:root {
+  /* 60% Dominant neutral matte canvas */
+  --bg-canvas: #090c12;
+  --bg-hero: #06090f;
+
+  /* 30% Elevated tonal surfaces & crisp 1px hairlines */
+  --surface-1: #111622;
+  --surface-2: #171e2e;
+  --surface-3: #1e273b;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-focus: rgba(255, 255, 255, 0.34);
+
+  /* Text hierarchy (WCAG AA/AAA verified on #090c12 and #111622) */
+  --text-primary: #f4f7fb;
+  --text-secondary: #9ba7b8;
+  --text-muted: #7b889c;
+
+  /* 10% Disciplined accent tokens (1 active accent at a time) */
+  --accent-orbital: #22d3ee;
+  --accent-generals: #f43f5e;
+  --accent-tactical: #4ade80;
+  --accent-prasatko: #f59e0b;
+
+  --accent: var(--accent-orbital);
+  --accent-ink: #071018;
+  --accent-soft: rgba(34, 211, 238, 0.12);
+
+  /* Typography pairing */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+  --font-warm: 'Fredoka', system-ui, sans-serif;
+
+  /* Type scale */
+  --text-h1: clamp(2.4rem, 5.2vw, 4.4rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+  --text-caption: 0.75rem;
+
+  /* 8px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-section: 112px;
+  --space-section-mobile: 72px;
+
+  /* Radius scale */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Purposeful micro-interactions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+}

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090c12" />
+  <meta name="description" content="CouChi Games — nezávislé herní studio z Ostravy. Strategie Sector 77 (Generals, Orbital, Tactical) a hlasem ovládaná hra pro děti Prasátko a kamarádi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://kucerapavelg-cell.github.io/couchi-games/" />
+  <meta property="og:title" content="CouChi Games — Sector 77 &amp; Prasátko a kamarádi" />
+  <meta property="og:description" content="Nezávislé herní studio z Ostravy. Strategie na reálných mapách Sector 77 (Generals, Orbital, Tactical) a hlasem ovládaná hra pro děti Prasátko a kamarádi." />
+  <meta property="og:image" content="https://kucerapavelg-cell.github.io/couchi-games/assets/img/hero-orbital.jpg" />
+  <title>CouChi Games — Sector 77 &amp; Prasátko a kamarádi</title>
+  <link rel="icon" type="image/png" href="./assets/img/favicon.png" />
+  <link rel="stylesheet" href="./assets/css/fonts.css" />
+  <link rel="stylesheet" href="./assets/css/design-tokens.css" />
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body data-active-game="orbital">
+
+  <!-- ==================== FULL-BLEED CINEMATIC HERO ==================== -->
+  <header class="hero-stage" id="top" aria-label="CouChi Games — Přehled her">
+
+    <!-- Cross-fading panoramic backgrounds (AI-marked artwork) -->
+    <div class="hero-backdrops" id="hero-backdrops" aria-hidden="true"></div>
+    <div class="hero-vignette" aria-hidden="true"></div>
+
+    <!-- Top-right subtle showroom controls: Auto-rotation toggle + EU AI Act indicator -->
+    <div class="hero-top-pills">
+      <button
+        type="button"
+        class="hero-autoplay-btn"
+        id="hero-autoplay-btn"
+        aria-pressed="false"
+        aria-label="Pozastavit automatické přepínání her"
+        title="Pozastavit automatické přepínání"
+      >
+        <span class="hero-autoplay-btn__icon" id="hero-autoplay-icon" aria-hidden="true">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </span>
+        <span class="hero-autoplay-btn__label" id="hero-autoplay-label" data-i18n="autoplayPause">Auto</span>
+      </button>
+      <div class="hero-ai-pill" data-i18n="heroAiBadge">AI · Ilustrace na pozadí</div>
+    </div>
+
+    <!-- Top-Left Signature Curved Dark Corner Badge with CouChi Games Gecko -->
+    <a href="#top" class="brand-corner" aria-label="CouChi Games — Domů">
+      <img src="./assets/img/logo-couchi.png" alt="CouChi Games" class="brand-logo" />
+    </a>
+
+    <!-- Top Translucent Navigation Bar -->
+    <div class="top-strip">
+      <nav class="desktop-nav" aria-label="Hlavní navigace">
+        <a href="#detail-hry" data-i18n="navGames">Hry</a>
+        <a href="#mesta" data-i18n="navTowns">Patronská města</a>
+        <a href="#podpora" data-i18n="navSupport">Podpora</a>
+        <a href="#soukromi" data-i18n="navPrivacy">Soukromí</a>
+      </nav>
+
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Jazyk">
+          <button type="button" class="lang-btn is-active" data-lang="cs">CZ</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="menu-trigger" id="menu-trigger" aria-expanded="false" aria-controls="menu-drawer">
+          <span class="menu-label">menu</span>
+          <span class="menu-bars" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Slide-down Menu Drawer -->
+    <aside class="menu-drawer" id="menu-drawer" aria-hidden="true">
+      <div class="menu-drawer__inner">
+        <div class="menu-drawer__col">
+          <div class="menu-drawer__heading" data-i18n="menuSector77Title">Série Sector 77</div>
+          <button type="button" class="drawer-game-link" data-select-game="generals">
+            <span>Sector 77: Generals</span><span class="mono-idx">01</span>
+          </button>
+          <button type="button" class="drawer-game-link" data-select-game="orbital">
+            <span>Sector 77: Orbital</span><span class="mono-idx">02</span>
+          </button>
+          <button type="button" class="drawer-game-link" data-select-game="tactical">
+            <span>Sector 77: Tactical</span><span class="mono-idx">03</span>
+          </button>
+          <div class="menu-drawer__divider"></div>
+          <div class="menu-drawer__heading menu-drawer__heading--warm" data-i18n="menuFamilyTitle">Rodinná sekce</div>
+          <button type="button" class="drawer-game-link" data-select-game="prasatko">
+            <span>Prasátko a kamarádi</span><span class="mono-idx">F1</span>
+          </button>
+        </div>
+
+        <div class="menu-drawer__col">
+          <div class="menu-drawer__heading" data-i18n="menuSectionsTitle">Navigace</div>
+          <a href="#detail-hry" class="drawer-link" data-i18n="navDetail">Detail vybrané hry</a>
+          <a href="#mesta" class="drawer-link" data-i18n="navTowns">Patronská města</a>
+          <a href="#pridat-mesto" class="drawer-link" data-i18n="navAddTown">Přidej moje město</a>
+          <a href="#podpora" class="drawer-link" data-i18n="navSupport">Podpora a sponzoři</a>
+          <a href="#soukromi" class="drawer-link" data-i18n="navPrivacy">Zásady soukromí</a>
+        </div>
+
+        <div class="menu-drawer__col menu-drawer__studio">
+          <div class="menu-drawer__heading">CouChi Games</div>
+          <p data-i18n="drawerBlurb">Nezávislé studio z Ostravy. Strategie na reálných mapách Sector 77 a hlasem ovládané hry pro děti.</p>
+          <a href="mailto:couchigame@gmail.com" class="drawer-mail">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span>couchigame@gmail.com</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Minimalist Center Hero Title (1 primary CTA + subtle scroll link) -->
+    <div class="hero-center" id="hero-center">
+      <div class="hero-kicker" id="hero-kicker">VESMÍRNÁ RTS JEDNÍM PRSTEM</div>
+      <h1 class="hero-title" id="hero-title">SECTOR 77: ORBITAL</h1>
+      <div class="hero-cta-row">
+        <a href="#detail-hry" class="btn btn--primary" id="hero-primary-btn">
+          <span id="hero-primary-label">Otevřít testování na Google Play</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+        <a href="#detail-hry" class="btn btn--ghost" id="hero-scroll-btn">
+          <span data-i18n="exploreGame">Detail hry</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom Architectural Filmstrip Game Selector -->
+    <div class="hero-strip-wrap">
+      <div class="hero-strip" id="hero-dock" role="tablist" aria-label="Výběr hry"></div>
+    </div>
+  </header>
+
+  <!-- ==================== EDITORIAL DARK PORTAL BELOW HERO ==================== -->
+  <main class="portal-main">
+
+    <!-- 1. ACTIVE GAME SPOTLIGHT — ASYMMETRIC 7/5 SPLIT WITH REAL SCREENSHOTS -->
+    <section id="detail-hry" class="section container">
+      <header class="section-header">
+        <div class="section-header__copy">
+          <div class="eyebrow" data-i18n="spotlightEyebrow">Portfolio studia</div>
+          <h2 class="section-title" id="spotlight-heading">Sector 77: Orbital</h2>
+        </div>
+        <div class="segmented-switcher" id="mini-switcher" aria-label="Přepínač her"></div>
+      </header>
+
+      <article class="spotlight-grid">
+        <!-- Left 7 cols: Real In-Game Screenshot Showcase -->
+        <div class="spotlight-media">
+          <div class="media-bar">
+            <span class="mono-badge" id="spotlight-status">Nová verze v1.2.0 · Test</span>
+            <span class="source-pill" id="spotlight-source-badge" data-i18n="realGameplayBadge">Skutečný záběr ze hry</span>
+          </div>
+
+          <button type="button" class="media-stage" id="screenshot-zoom-btn" aria-label="Zvětšit snímek obrazovky">
+            <div class="device-frame device-frame--tv" id="device-frame">
+              <span class="device-frame__hw-btns" aria-hidden="true"></span>
+              <span class="device-frame__bezel">
+                <span class="device-frame__notch" aria-hidden="true"></span>
+                <span class="device-frame__screen">
+                  <img id="spotlight-main-shot" src="./assets/screenshots/orbital-tv-01.jpg" alt="Záběr ze hry" class="media-stage__img" />
+                  <span class="device-frame__glare" aria-hidden="true"></span>
+                </span>
+                <span class="device-frame__homebar" aria-hidden="true"></span>
+                <span class="device-frame__tv-led" aria-hidden="true"></span>
+              </span>
+              <span class="device-frame__tv-stand" aria-hidden="true"></span>
+            </div>
+            <span class="media-zoom-pill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" x2="14" y1="3" y2="10"/><line x1="3" x2="10" y1="21" y2="14"/></svg>
+              <span data-i18n="zoomHint">Zvětšit</span>
+            </span>
+          </button>
+
+          <div class="media-footer">
+            <p class="media-caption" id="spotlight-shot-caption">Orbitální bitva nad mapou Ostravy</p>
+            <div class="media-thumbs" id="screenshot-thumbs" role="list" aria-label="Náhledy ze hry"></div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Editorial Details, 2x2 Spec Grid & 1 Primary CTA -->
+        <div class="spotlight-body">
+          <div class="spotlight-identity">
+            <img id="spotlight-icon" src="./assets/img/icon-orbital.png" alt="" class="app-icon" />
+            <div>
+              <div class="mono-meta" id="spotlight-platforms">Android · Android TV · 2P Local</div>
+              <h3 class="spotlight-name" id="spotlight-title-inline">Sector 77: Orbital</h3>
+            </div>
+          </div>
+
+          <p class="spotlight-desc" id="spotlight-desc"></p>
+
+          <dl class="spec-grid" id="spotlight-specs"></dl>
+
+          <div class="spotlight-cta-stack">
+            <a id="spotlight-primary-cta" href="#" class="btn btn--primary btn--full">
+              <span id="spotlight-primary-label">Otevřít testování na Google Play</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+            <div class="spotlight-secondary-row">
+              <a id="spotlight-secondary-cta" href="#pridat-mesto" class="btn btn--outline">Přidat moje město</a>
+              <div class="spotlight-utility-links">
+                <button type="button" id="spotlight-copy-link" class="inline-link inline-link--btn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                  <span id="spotlight-copy-label" data-i18n="copyGameLink">Kopírovat odkaz</span>
+                </button>
+                <a id="spotlight-privacy" href="./privacy/orbital-privacy.html" class="inline-link">
+                  <span data-i18n="privacyLink">Zásady soukromí</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 2. PATRON TOWNS — BENTO TOWN STUDIO + CLEAN DIRECTORY LIST -->
+    <section id="mesta" class="section container">
+      <header class="section-header">
+        <div class="section-header__copy">
+          <div class="eyebrow" data-i18n="townsEyebrow">Komunita Sector 77</div>
+          <h2 class="section-title" data-i18n="townsTitle">Patronská města v obou hrách</h2>
+          <p class="section-lead" data-i18n="townsSub">
+            Obec přidaná podporovatelem se objeví v Orbitalu i v Generals, nese jméno patrona přímo na mapě a 2× častěji spouští příběhové bonusy.
+          </p>
+        </div>
+      </header>
+
+      <!-- Top Asymmetric 7/5 Interactive Town Studio -->
+      <div id="pridat-mesto" class="bento-studio">
+        <div class="studio-form">
+          <div class="studio-form__eyebrow" data-i18n="builderEyebrow">Živý náhled sektoru</div>
+          <h3 class="studio-form__title" data-i18n="builderTitle">Nech si přidat vlastní obec</h3>
+          <p class="studio-form__desc" data-i18n="builderDesc">
+            Zadej název obce a svoji přezdívku — uvidíš přesně, jak se sektor zobrazí na taktické kartě ve hře.
+          </p>
+
+          <div class="form-row">
+            <label class="field">
+              <span data-i18n="labelTown">Obec nebo město</span>
+              <input id="inp-town" type="text" value="Kopřivnice" maxlength="28" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span data-i18n="labelPatron">Jméno / přezdívka patrona</span>
+              <input id="inp-patron" type="text" value="Velitel Pavel" maxlength="26" autocomplete="off" />
+            </label>
+          </div>
+
+          <div class="studio-form__actions">
+            <a id="btn-submit-town" href="mailto:couchigame@gmail.com" class="btn btn--primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              <span data-i18n="submitTownBtn">Odeslat návrh obce e-mailem</span>
+            </a>
+            <span class="form-hint" data-i18n="builderNote">Domluvíme se přímo e-mailem, bez automatické platby.</span>
+          </div>
+        </div>
+
+        <div class="studio-preview">
+          <div class="sector-preview-card">
+            <div class="sector-preview-card__head">
+              <span class="mono-code" id="prev-code">KOP-77 · PATRONSKÝ SEKTOR</span>
+              <span class="bonus-chip">2× BONUS</span>
+            </div>
+            <div class="sector-preview-card__town" id="prev-town">Kopřivnice</div>
+            <div class="sector-preview-card__patron">
+              <span data-i18n="addedBy">Patron sektoru:</span>
+              <strong id="prev-patron">Velitel Pavel</strong>
+            </div>
+            <blockquote class="sector-preview-card__quote" id="prev-quote">
+              „Rádiové hlášení · <strong id="prev-story-town">Kopřivnice</strong>: místní posádka posílá do příští bitvy +150 E a dobrovolnou letku.“
+            </blockquote>
+            <div class="sector-preview-card__foot">
+              <span>Orbital + Generals</span>
+              <span data-i18n="wallIncluded">Zápis na Zdi patronů</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Clean Hairline Town Directory -->
+      <div class="directory-wrap">
+        <div class="directory-bar">
+          <h3 class="directory-bar__title" data-i18n="directoryTitle">Přehled sektorů</h3>
+          <div class="filter-tabs" id="town-filters" role="group" aria-label="Filtr sektorů">
+            <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="filterAll">Vše</button>
+            <button type="button" class="filter-tab" data-filter="both" data-i18n="filterBoth">Obsazené</button>
+            <button type="button" class="filter-tab" data-filter="free" data-i18n="filterFree">Volné k adopci</button>
+          </div>
+        </div>
+        <div class="town-directory" id="towns-directory"></div>
+      </div>
+    </section>
+
+    <!-- 3. SUPPORT & SPONSORS — ASYMMETRIC 7/5 BENTO (NO BORING 3-COL SYMMETRY) -->
+    <section id="podpora" class="section container">
+      <header class="section-header">
+        <div class="section-header__copy">
+          <div class="eyebrow" data-i18n="supportEyebrow">Nezávislý vývoj z Ostravy</div>
+          <h2 class="section-title" data-i18n="supportTitle">Podpoř vznik dalších map a her</h2>
+        </div>
+      </header>
+
+      <div class="support-bento">
+        <!-- Featured Left Card (7 cols) -->
+        <div class="support-featured">
+          <div class="mono-badge" data-i18n="tier2Kicker">Nejoblíbenější podpora</div>
+          <h3 class="support-featured__title" data-i18n="tier2Name">Přidej moje město</h3>
+          <p class="support-featured__desc" data-i18n="tier2Desc">
+            Zapiš svoji obec natrvalo na reálnou mapu v Orbitalu i Generals. Sektor ponese tvoje jméno, získá vlastní příběhové hlášení a bude hráčům častěji posílat posily.
+          </p>
+          <ul class="support-checklist">
+            <li data-i18n="check1">Přidání reálné obce z dat OpenStreetMap do obou her</li>
+            <li data-i18n="check2">Tvoje jméno nebo přezdívka přímo na taktické kartě města</li>
+            <li data-i18n="check3">2× vyšší šance na příběhové bonusy + zápis na webu</li>
+          </ul>
+          <a href="#pridat-mesto" class="btn btn--primary">
+            <span data-i18n="tier2Action">Navrhnout svoji obec</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <!-- Right Stacked Hairline Tiers (5 cols) -->
+        <div class="support-stack">
+          <div class="support-row">
+            <div class="mono-meta" data-i18n="tier1Kicker">Úroveň 01 · Supporter</div>
+            <h3 class="support-row__title" data-i18n="tier1Name">Kafe pro vývojáře</h3>
+            <p class="support-row__desc" data-i18n="tier1Desc">
+              Dobrovolná podpora nezávislého studia, zápis na Zdi podporovatelů a poděkování v titulcích her.
+            </p>
+            <a href="mailto:couchigame@gmail.com?subject=Podpora%20CouChi%20Games%20%E2%80%94%20Supporter" class="inline-link">
+              <span data-i18n="tierAction">Napsat e-mail</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+
+          <div class="support-row">
+            <div class="mono-meta" data-i18n="tier3Kicker">Úroveň 03 · Partner</div>
+            <h3 class="support-row__title" data-i18n="tier3Name">Generální sponzor</h3>
+            <p class="support-row__desc" data-i18n="tier3Desc">
+              Výrazné místo na Zdi sponzorů, patronát celého kraje nebo vlastní mise a přednostní přístup k testu Sector 77: Tactical.
+            </p>
+            <a href="mailto:couchigame@gmail.com?subject=Gener%C3%A1ln%C3%AD%20sponzor%20CouChi%20Games" class="inline-link">
+              <span data-i18n="tier3Action">Domluvit partnerství</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimalist Sponsors Strip -->
+      <div class="sponsors-strip">
+        <div class="sponsors-strip__label" data-i18n="wallTitle">Zeď podporovatelů &amp; sponzorů</div>
+        <div class="sponsors-strip__items" id="sponsors-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ARCHITECTURAL FOOTER ==================== -->
+  <footer id="soukromi" class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="./assets/img/logo-couchi.png" alt="CouChi Games" class="footer-logo" />
+        <div>
+          <div class="footer-studio">CouChi Games · Ostrava, CZ</div>
+          <p class="footer-line">
+            <span data-i18n="contactLabel">Kontakt a návrhy obcí:</span>
+            <a href="mailto:couchigame@gmail.com">couchigame@gmail.com</a>
+          </p>
+          <p class="footer-legal">
+            <span data-i18n="mapDataLabel">Mapová data:</span> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> (ODbL), Natural Earth (Public Domain), ČÚZK.
+          </p>
+          <p class="footer-legal" data-i18n="aiFooterNote">
+            Označení AI (EU AI Act): propagační ilustrace na pozadí jsou generovány pomocí AI a trvale označeny v obraze; galerie v detailu ukazují skutečné záběry ze hry.
+          </p>
+          <p class="footer-legal" data-i18n="cookieFooterNote">
+            Soukromí a cookies: tento web nepoužívá žádné cookies, reklamu ani sledovací analytiku.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-privacy">
+        <div class="footer-privacy__title" data-i18n="privacyHeading">Zásady ochrany soukromí</div>
+        <div class="privacy-links">
+          <a href="./privacy/orbital-privacy.html" class="privacy-link">Sector 77: Orbital</a>
+          <a href="./privacy/generals-privacy.html" class="privacy-link">Sector 77: Generals</a>
+          <a href="./privacy/prasatko-privacy.html" class="privacy-link">Prasátko a kamarádi</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox for In-Game Screenshots -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Náhled snímku obrazovky">
+    <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Zavřít">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>
